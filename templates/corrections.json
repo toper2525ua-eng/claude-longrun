@@ -1,0 +1,24 @@
+[
+  {
+    "id": "corr-001",
+    "date": "2026-01-15T14:22:00Z",
+    "category": "decision",
+    "context": "example entry — delete this file's contents and start with []",
+    "what_I_did": "ran the full end-of-day ritual when the owner said 'let's wrap up' mid-afternoon",
+    "correction": "'wrap up' means an intermediate save; only an explicit end-of-day phrase means the full ritual",
+    "scope": "persistent",
+    "applied_to_skill": "session-close",
+    "rule": "Treat any close-out phrasing as INTERMEDIATE unless the owner explicitly says the day is over; echo the chosen mode back before acting."
+  },
+  {
+    "id": "corr-002",
+    "date": "2026-01-19T09:05:00Z",
+    "category": "destination",
+    "context": "example entry",
+    "what_I_did": "committed session files with `git add -A`",
+    "correction": "commit an explicit file list — the tree contained a background worker's changes",
+    "scope": "persistent",
+    "applied_to_skill": null,
+    "rule": "Never `git add -A`; commit an explicit list of the files this session touched."
+  }
+]

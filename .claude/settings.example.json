@@ -1,0 +1,68 @@
+{
+  "_comment": [
+    "Copy this to .claude/settings.local.json in your own project and replace <PROJECT_ROOT>",
+    "with an absolute path. settings.local.json is gitignored by convention, which is what you",
+    "want — hook paths are machine-specific, the hook scripts themselves are not.",
+    "",
+    "LONGRUN_GUARDED is a comma-separated list of path suffixes that guard_critical.py will",
+    "hard-block from being edited. Ship it empty until you know which files deserve it; two or",
+    "three is the right number. Everything on the list becomes annoying to change on purpose,",
+    "which is exactly why it protects you.",
+    "",
+    "Windows note: use forward slashes in the python argument, and quote paths with spaces."
+  ],
+
+  "env": {
+    "LONGRUN_ROOT": "<PROJECT_ROOT>",
+    "LONGRUN_GUARDED": ""
+  },
+
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<PROJECT_ROOT>/hooks/session_start_pull.py\"",
+            "timeout": 45
+          }
+        ]
+      }
+    ],
+
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<PROJECT_ROOT>/hooks/session_end_reminder.py\""
+          }
+        ]
+      }
+    ],
+
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<PROJECT_ROOT>/hooks/guard_critical.py\""
+          }
+        ]
+      }
+    ],
+
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<PROJECT_ROOT>/hooks/notify_telegram.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
